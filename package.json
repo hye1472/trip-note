@@ -1,0 +1,19 @@
+{
+  "name": "trip-note",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trip Note — 구글맵 기반 여행 계획 공유 웹 서비스 (모노레포)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace @trip-note/backend",
+    "dev:frontend": "npm run dev --workspace @trip-note/frontend",
+    "build:backend": "npm run build --workspace @trip-note/backend",
+    "build:frontend": "npm run build --workspace @trip-note/frontend",
+    "lint:frontend": "npm run lint --workspace @trip-note/frontend"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  }
+}
