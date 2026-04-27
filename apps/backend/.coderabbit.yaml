@@ -1,0 +1,202 @@
+# ==================== 전역 설정 ====================
+language: ko-KR                    # 리뷰 언어 설정 (한국어)
+tone_instructions: "간결하게"              # 리뷰 톤 커스터마이징 (예: "간결하게", "친절하게")
+early_access: false                # 베타 기능 미리 사용하기
+enable_free_tier: true             # 무료 티어 기능 활성화
+
+# ==================== 리뷰 설정 ====================
+reviews:
+  # 기본 설정
+  profile: assertive                   # 리뷰 스타일: chill(여유롭게) or assertive(빡세게)
+  request_changes_workflow: false  # 코멘트 다 해결되면 자동으로 승인하기
+  high_level_summary: true         # PR 전체 요약 생성
+  # TODO: 체크
+  high_level_summary_placeholder: "@coderabbitai summary"  # 요약 위치 지정 키워드
+  high_level_summary_in_walkthrough: false  # 워크스루에도 요약 넣기
+  # auto_title_placeholder: "@coderabbitai"   # PR 제목 자동 생성 키워드
+  # auto_title_instructions: ""      # PR 제목 자동 생성 가이드
+  review_status: true              # 리뷰 상태 표시 (진행중/완료/스킵)
+  commit_status: true              # 커밋 상태 업데이트 (pending → success)
+  fail_commit_status: false        # 리뷰 실패시 커밋을 failure로 표시
+  collapse_walkthrough: false      # 워크스루 접어서 보여주기
+  # changed_files_summary: true      # 변경된 파일들 요약
+  # sequence_diagrams: true          # 시퀀스 다이어그램 생성
+  # estimate_code_review_effort: true  # 리뷰 난이도 예측 (🔵🔵⚪⚪⚪)
+  # assess_linked_issues: true       # 연결된 이슈 해결 여부 평가
+  # related_issues: true             # 관련 이슈 표시
+  related_prs: true                # 관련 PR 표시
+  # suggested_labels: true           # 라벨 추천
+  # auto_apply_labels: false         # 라벨 자동으로 붙이기
+  suggested_reviewers: true        # 리뷰어 추천
+  auto_assign_reviewers: true     # 리뷰어 자동 할당
+  # in_progress_fortune: true        # 리뷰 중 재미있는 메시지 표시
+  # poem: true                       # 리뷰를 시(詩)로 작성
+  abort_on_close: true             # PR 닫히면 리뷰 중단
+  disable_cache: false             # 캐시 사용 안함 (매번 새로 다운로드)
+  
+  # 라벨링 규칙 (커스텀 라벨 지정)
+  # labeling_instructions: []
+  # 예시:
+  # - label: "bug"
+  #   instructions: "버그 수정일 때"
+  # - label: "feature"
+  #   instructions: "새 기능 추가일 때"
+  
+  # 파일 필터 (포함/제외할 파일)
+  path_filters:
+  - "!dist/"              # dist 폴더 제외
+  - "!build/"             # build 폴더 제외
+  - "!node_modules/"      # node_modules 제외
+  # - "!*.min.js"           # 압축 파일 제외
+  - "!*.lock"             # lock 파일 제외
+  # - "src/**"              # src만 포함
+  
+  # 경로별 리뷰 지침
+  # path_instructions: []
+  # 예시:
+  # - path: "**/*.ts"
+  #   instructions: "타입 안전성 중점 리뷰"
+  # - path: "**/*.test.ts"
+  #   instructions: "테스트 커버리지 확인"
+  
+  # 자동 리뷰 설정 (핵심!)
+  auto_review:
+    enabled: true                  # PR 올리면 자동 리뷰 시작
+    drafts: false                  # Draft PR은 리뷰 안함
+    base_branches: []              # 특정 브랜치에만 자동 리뷰 (비우면 전체)
+    # ignore_title_keywords: []      # 제목에 이 키워드 있으면 스킵
+    # 예시: ["WIP", "DO NOT REVIEW"]
+  
+  # 마무리 작업 (코드 자동 수정)
+  # finishing_touches:
+  #   enabled: false                 # 자동 수정 기능 켜기
+  #   auto_commit:
+  #     enabled: false               # 자동으로 커밋까지 하기
+  #     message: "CodeRabbit: Auto-fix"  # 자동 커밋 메시지
+  
+  # PR 머지 전 체크사항
+  pre_merge_checks:
+    title:
+      mode: "warning"               # 제목 체크
+    
+  
+  # 외부 도구 통합
+  tools:
+  #   github-checks:
+  #     enabled: true                # GitHub Actions 체크 결과 포함
+  #     timeout: 300000              # 타임아웃 (5분)
+  #   markdownlint:
+  #     enabled: true                # 마크다운 린트
+  #   shellcheck:
+  #     enabled: true                # 쉘 스크립트 검사
+  #   ruff:
+  #     enabled: true                # Python 린터
+  #   biome:
+  #     enabled: true                # JS/TS 린터
+  #   hadolint:
+  #     enabled: true                # Dockerfile 린트
+  #   swiftlint:
+  #     enabled: true                # Swift 린트
+  #   phpstan:
+  #     enabled: true                # PHP 정적 분석
+  #   golangci-lint:
+  #     enabled: true                # Go 린터
+  #   yamllint:
+  #     enabled: true                # YAML 린트
+    languagetool:
+      enabled: true                # 문법/맞춤법 검사
+  #     enabled_only: false          # 특정 규칙만 활성화
+  #     enabled_rules: []            # 활성화할 규칙 리스트
+  #     disabled_rules: []           # 비활성화할 규칙 리스트
+  #     enabled_categories: []       # 활성화할 카테고리
+  #     disabled_categories: []      # 비활성화할 카테고리
+  #   ast-grep:
+  #     enabled: true                # AST 기반 패턴 검색
+  #     essential_rules: true        # 필수 규칙만 사용
+  #     rule_dirs: []                # 커스텀 규칙 디렉토리
+  #   detekt:
+  #     enabled: true                # Kotlin 정적 분석
+  #   eslint:
+  #     enabled: true                # ESLint (JS/TS)
+  #   gitleaks:
+  #     enabled: true                # 민감 정보 누수 검사
+  #   semgrep:
+  #     enabled: true                # 보안/버그 패턴 검사
+
+# ==================== 채팅 설정 ====================
+# chat:
+#   auto_reply: true                 # @태그 없이도 자동 응답
+#   art: true                        # ASCII/Emoji 아트로 감정 표현
+  
+#   # 통합 서비스
+#   integrations:
+#     jira:
+#       usage: disabled              # Jira 연동: disabled/read_only/enabled
+#     linear:
+#       usage: disabled              # Linear 연동: disabled/read_only/enabled
+
+# ==================== 지식 베이스 ====================
+knowledge_base:
+  opt_out: false                   # 지식 베이스 완전 끄기 (데이터 삭제)
+  
+  # 웹 검색
+  web_search:
+    enabled: true                  # 웹 검색 기능
+  
+  # 코딩 가이드라인 학습
+  # code_guidelines:
+  #   enabled: true                  # 가이드라인 학습 기능
+  #   filePatterns: []               # 가이드라인 파일 패턴
+    # 예시:
+    # - "**/.cursorrules"
+    # - "**/CODING_STANDARDS.md"
+    # - "**/STYLE_GUIDE.md"
+  
+  # 학습 기능
+  learnings:
+    scope: global            # 학습 범위: organization/team
+  
+  # 이슈 트래커 연동
+  # issues:
+  #   scope: organization            # 범위: organization/team
+    # jira:
+    #   project_keys: []             # Jira 프로젝트 키
+    # linear:
+    #   team_keys: []                # Linear 팀 키
+  
+  # Jira 연동 상세
+  # jira:
+  #   project_keys: []               # Jira 프로젝트 키들
+  
+  # # Linear 연동 상세
+  # linear:
+  #   team_keys: []                  # Linear 팀 키들
+  
+  # PR 학습
+  pull_requests:
+    scope: global            # 범위: organization/team
+  
+  # MCP (Model Context Protocol)
+  # mcp:
+  #   servers: []                    # MCP 서버 목록
+    # 예시:
+    # - name: "my-server"
+    #   command: "node"
+    #   args: ["server.js"]
+
+# ==================== 코드 생성 ====================
+code_generation:
+  # Docstring 생성
+  docstrings:
+    language: ko-KR                # Docstring 언어
+    # path_instructions: []          # 경로별 생성 규칙
+    # 예시:
+    # - path: "**/*.py"
+    #   instructions: "Google 스타일 docstring"
+  
+  # 유닛 테스트 생성
+  # unit_tests:
+  #   path_instructions:          # 경로별 테스트 생성 규칙
+  #   # 예시:
+  #   - path: "**/*.ts"
+  #     instructions: "Jest 프레임워크 사용"
